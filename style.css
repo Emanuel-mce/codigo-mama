@@ -1,0 +1,139 @@
+body {
+    font-family: 'Georgia', serif;
+    background: url("/Imgs/Fondo.gif");
+    color: #7a2e4d;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    margin: 0;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow-x: hidden;
+}
+
+.container {
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.75);
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 8px 24px rgba(122, 46, 77, 0.25);
+    max-width: 90vw;
+}
+
+h1 {
+    font-size: 2.2rem;
+    color: #c2185b;
+}
+
+p {
+    font-size: 1.4rem;
+    margin: 20px 0;
+    color: #7a2e4d;
+}
+
+button {
+    padding: 12px 24px;
+    font-size: 1rem;
+    background-color: #e91e63;
+    color: white;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+button:hover {
+    background-color: #c2185b;
+    transform: scale(1.05);
+}
+
+.tarjeta {
+    transition: opacity 0.3s;
+}
+
+.tarjeta.oculta {
+    opacity: 0;
+}
+
+.tarjeta img {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    max-height: 45vh;
+    object-fit: cover;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.escenario {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
+    width: 100%;
+}
+
+.btn-corazon {
+    width: 70px;
+    height: 70px;
+    padding: 0;
+    font-size: 2rem;
+    border-radius: 50%;
+    background-color: #fff;
+    box-shadow: 0 4px 12px rgba(233, 30, 99, 0.4);
+    flex-shrink: 0;
+}
+
+.btn-corazon:hover {
+    background-color: #ffe0ea;
+    transform: scale(1.15);
+}
+
+.btn-corazon:active {
+    transform: scale(0.9);
+}
+
+.corazon-volador {
+    position: fixed;
+    pointer-events: none;
+    z-index: 1000;
+    animation: subir 2s ease-out forwards;
+}
+
+@keyframes subir {
+    0% {
+        opacity: 1;
+        transform: translate(0, 0) scale(0.6);
+    }
+    100% {
+        opacity: 0;
+        transform: translate(var(--desvio), -260px) scale(1.4);
+    }
+}
+
+@media (max-width: 600px) {
+    .escenario { gap: 8px; }
+    .container { padding: 20px; }
+    .btn-corazon {
+        width: 50px;
+        height: 50px;
+        font-size: 1.5rem;
+    }
+}
+
+.tarjeta video {
+    display: block;
+    margin: 0 auto;
+    width: 100%;
+    max-width: 400px;
+    max-height: 45vh;
+    border-radius: 15px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.tarjeta img[hidden],
+.tarjeta video[hidden] {
+    display: none;
+}
